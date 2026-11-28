@@ -394,3 +394,5 @@ Steam 창을 선명한 보통 크기로 보이려면 prefix 전체가 Retina + 1
 **시험** (`tests/engine2/dist-test.sh`, 새 bottle): Windows 환경 만들기(32비트 포함), HTTPS 3종, Vulkan 2종, D3D9 3종, D3D12, D3D11 게임 시험(ARM64, x86 32비트), FEX x86_64 메모리 시험, 13개 모두 통과했어요. 처음에는 HTTPS·Vulkan이 실패한 것처럼 보였는데, 시험 스크립트의 `/usr/bin/timeout`이 Apple 시스템 프로그램이라 `DYLD_*` 변수를 지워서였어요. Miro는 엔진을 바로 실행해서 해당 없어요.
 
 **배포 파일**: `miroe-engine-1.2.0.tar.xz` 337MB(풀면 2.4GB, 빌드 도구·헤더·백업 제외). tar에 소유자 이름이 남지 않게 `--uid 0 --gid 0 --uname root --gname wheel`로 묶어요. Miro는 이 파일을 GitHub 릴리즈에서 받아 SHA-256을 확인하고 풀어요(`EngineManager.installMiroe`). macOS 27 아래나 Intel Mac에서는 받지 않고 이유를 보여줘요.
+
+**드물게 나는 x86_64 D3D9 오류** (2026-11-29): 릴리즈에서 받은 엔진으로 시험을 돌리던 중 `d3d9-x86_64.exe`가 가끔 시작하자마자 `Unhandled page fault`로 끝나거나 아무 출력 없이 멈췄어요(ARM64판도 한 번). 같은 시험 12번씩 비교하니 개발용 엔진(보안 실행 모드·패치 0003 없음)도 오류 1번·멈춤 1번, 릴리즈 엔진은 오류 1번·멈춤 3번이었어요. 그 뒤 릴리즈 엔진으로 32번(추적 켜고 12번, 끄고 20번)은 모두 통과했어요. 배포 작업 전부터 있던 드문 문제로 보고, 멈춘 순간의 스택을 아직 잡지 못했어요.
